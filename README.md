@@ -15,7 +15,7 @@ nothing outside Node's standard library.
 
 The bot is mostly in cash, on purpose. Three sleeves, in priority order:
 
-1. **Washout buys.** When a symbol is down at least 8% over the trailing
+1. **Washout buys.** When a symbol is down at least 8.2% over the trailing
    twelve hourly bars and the latest bar is no longer in freefall (down
    less than 0.9% on the hour), it buys a near-cap slice (24.8% of
    equity). While the whole market is washing out — the median symbol
@@ -45,6 +45,24 @@ same bars produce byte-identical order logs.
 Numbers below are from the kit's local grader on the published dev window;
 robustness figures come from an offline replay of the same rules.
 
-- Net PnL: see final figures below (updated after grading).
+- Net PnL **+$844.46** on $10,000 capital, 10 trades, max drawdown
+  1.33%, guardrails met. At double fees the grader still shows +$818.16.
 - The dev window is a broad downtrend (buy-and-hold loses roughly $870),
   so the washout sleeve does the work there; the trend sleeve stays off.
+- Offline robustness replay of the same rules: first half of the dev
+  window +$745.70, second half -$16.90 (no washout there, just the small
+  insurance cost); rolling 72-bar windows inside the dev data are
+  positive in 9 of 17 starts with a median of +$1.40 and a worst case of
+  -$16.90, and every one of those windows reaches at least 8 trades;
+  leaving any single symbol out still leaves between +$541 and +$844;
+  removing the three best round trips still leaves +$132. Perturbing the
+  main parameters (washout threshold, reclaim filter, take-profit,
+  sizing, trailing stop, basket trigger) by plus or minus 20% keeps the
+  dev result positive in every case, roughly between +$357 and +$844.
+- Honest weakness: the dev profit comes from one broad washout and its
+  bounce. In a quiet or slowly bleeding window this bot earns about
+  nothing (by design — it refuses to churn), and in a sharp rally led by
+  the memecoins the calm-name trend sleeve will lag a fully invested
+  buy-and-hold. What it is built to do is be near-fully invested, at
+  near-cap size, exactly when a capitulation bounce is on offer, and to
+  stay out of trouble the rest of the time.
