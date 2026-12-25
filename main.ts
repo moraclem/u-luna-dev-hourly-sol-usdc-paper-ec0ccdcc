@@ -20,7 +20,7 @@
 import { createInterface } from "node:readline";
 
 // ---- strategy constants -------------------------------------------------
-const DEEP_DROP = 0.08; // 12h fall that counts as a washout
+const DEEP_DROP = 0.082; // 12h fall that counts as a washout
 const DEEP_RECLAIM = -0.009; // latest bar may still be red, but not crashing
 const DEEP_W = 0.248; // near the 25% per-symbol cap
 const BASKET_MED = 0.06; // median 12h fall that counts as a market washout
